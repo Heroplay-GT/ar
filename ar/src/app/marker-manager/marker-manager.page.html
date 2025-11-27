@@ -1,0 +1,63 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Gestión de Marcadores</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="addNewMarker()">
+        <ion-icon slot="icon-only" name="add"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="container">
+    <h2>Marcadores Configurados</h2>
+    <p class="subtitle">Administra qué contenido muestra cada marcador AR</p>
+
+    <ion-list>
+      <ion-item *ngFor="let marker of markers">
+        <ion-icon slot="start" [name]="marker.contentType === 'image' ? 'image' : marker.contentType === 'model' ? 'cube' : 'videocam'" [color]="marker.contentType === 'image' ? 'primary' : marker.contentType === 'model' ? 'success' : 'warning'"></ion-icon>
+        
+        <ion-label>
+          <h2>{{ marker.title }}</h2>
+          <p>ID: {{ marker.markerId }} | Tipo: {{ marker.contentType }}</p>
+          <p *ngIf="marker.description">{{ marker.description }}</p>
+        </ion-label>
+
+        <ion-button slot="end" fill="clear" (click)="viewMarker(marker.markerId)">
+          <ion-icon slot="icon-only" name="eye"></ion-icon>
+        </ion-button>
+
+        <ion-button slot="end" fill="clear" (click)="editMarker(marker)">
+          <ion-icon slot="icon-only" name="create"></ion-icon>
+        </ion-button>
+
+        <ion-button slot="end" fill="clear" color="danger" (click)="deleteMarker(marker.markerId)">
+          <ion-icon slot="icon-only" name="trash"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-list>
+
+    <div class="info-box" *ngIf="markers.length === 0">
+      <ion-icon name="information-circle-outline"></ion-icon>
+      <p>No hay marcadores configurados</p>
+      <p>Presiona el botón + para agregar uno nuevo</p>
+    </div>
+
+    <div class="info-section">
+      <h3>¿Cómo funciona?</h3>
+      <ol>
+        <li>Agrega un nuevo marcador con el botón +</li>
+        <li>Configura su ID (hiro, kanji, etc)</li>
+        <li>Define qué contenido mostrar (imagen, modelo 3D o video)</li>
+        <li>Guarda y el marcador ya está listo para usar</li>
+        <li>En el visor AR, solo apunta al marcador físico</li>
+      </ol>
+    </div>
+  </div>
+</ion-content>

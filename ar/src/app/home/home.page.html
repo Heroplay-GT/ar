@@ -1,0 +1,69 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      AR Home
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">AR Home</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div id="container">
+    <h1>Realidad Aumentada</h1>
+    <p>Sistema dinámico de contenido AR</p>
+
+    <ion-button expand="block" color="primary" (click)="goToMarkerManager()">
+      <ion-icon slot="start" name="settings-outline"></ion-icon>
+      Gestionar Marcadores
+    </ion-button>
+
+    <hr style="margin: 2rem 0; opacity: 0.2;">
+
+    <p style="font-size: 0.9rem; color: var(--ion-color-medium);">O prueba con los marcadores predefinidos:</p>
+
+    <ion-button expand="block" (click)="openARWithHiro()">
+      <ion-icon slot="start" name="cube-outline"></ion-icon>
+      Marcador Hiro (Auto)
+    </ion-button>
+
+    <ion-button expand="block" (click)="openARWithKanji()">
+      <ion-icon slot="start" name="language-outline"></ion-icon>
+      Marcador Kanji (Auto)
+    </ion-button>
+
+    <ion-button expand="block" color="success" (click)="openARWithCustom()">
+      <ion-icon slot="start" name="car-sport-outline"></ion-icon>
+      Marcador Personalizado
+    </ion-button>
+
+    <div class="info-section">
+      <h3>¿Cómo funciona?</h3>
+      <ol>
+        <li>Cada marcador tiene contenido asociado en la base de datos</li>
+        <li>Al seleccionar un marcador, automáticamente carga su contenido</li>
+        <li>Marcador Hiro → Modelo 3D de carro</li>
+        <li>Marcador Kanji → Imagen de T-Rex</li>
+        <li>Un solo componente renderiza todo</li>
+      </ol>
+    </div>
+
+    <div class="info-section">
+      <h3>Marcadores Disponibles:</h3>
+      <ion-list>
+        <ion-item *ngFor="let marker of getAllMarkers()">
+          <ion-label>
+            <h2>{{ marker.title }}</h2>
+            <p>{{ marker.description }}</p>
+            <p><small>Tipo: {{ marker.markerType }} | Contenido: {{ marker.contentType }}</small></p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </div>
+  </div>
+</ion-content>
+

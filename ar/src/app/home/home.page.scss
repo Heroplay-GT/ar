@@ -1,0 +1,51 @@
+#container {
+  text-align: center;
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--ion-color-primary);
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--ion-color-medium);
+    margin-bottom: 2rem;
+  }
+
+  ion-button {
+    margin-bottom: 1rem;
+    --border-radius: 10px;
+    font-weight: 500;
+
+    ion-icon {
+      font-size: 1.5rem;
+    }
+  }
+
+  .info-section {
+    margin-top: 3rem;
+    text-align: left;
+    background: var(--ion-color-light);
+    padding: 1.5rem;
+    border-radius: 10px;
+
+    h3 {
+      color: var(--ion-color-primary);
+      margin-bottom: 1rem;
+    }
+
+    ol {
+      padding-left: 1.5rem;
+      
+      li {
+        margin-bottom: 0.5rem;
+        color: var(--ion-color-dark);
+      }
+    }
+  }
+}

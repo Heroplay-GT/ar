@@ -1,0 +1,33 @@
+# 3er Corte hermoso taller
+
+Fecha de entrega 28 hasta las 12 Media noche
+
+Aplicacion de realidad aumentada con Ar.js
+
+https://ar-js-org.github.io/AR.js-Docs/
+
+La aplicacion debe de tener los siguientes componentes
+
+- Home Page
+- Componente de realidad aumentada
+
+
+la aplicacion tiene que ser dinanica eso quiere decir que:
+
+- Un solo componente tiene que render cualquier clase de target ✅
+- No tener mas de un componente con realidad aumentada 🚫
+
+Entregables
+
+- Link de Github
+- Link de video donde se demuestre que se renderiza
+
+Puntos extras:
+
+Se daran 0.2 si das el 150% en el taller
+
+Login - Firebase - Register - Subir los los assets imagenes a renderizar en supabase
+
+- Servicios
+- Providers
+- Componentes
